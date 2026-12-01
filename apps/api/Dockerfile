@@ -1,12 +1,12 @@
 # Pitwall API. Build from the repository root:  docker build -f apps/api/Dockerfile .
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY apps/api/Pitwall.Api/Pitwall.Api.csproj apps/api/Pitwall.Api/
 RUN dotnet restore apps/api/Pitwall.Api/Pitwall.Api.csproj
 COPY apps/api/Pitwall.Api/ apps/api/Pitwall.Api/
 RUN dotnet publish apps/api/Pitwall.Api/Pitwall.Api.csproj -c Release -o /out --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 # Npgsql probes for GSSAPI at connect time; without the library it logs an error on every pool start.
 RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
